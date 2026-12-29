@@ -1,16 +1,23 @@
 "use client";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { CalendarDays, ArrowRight, BookOpen, NotebookPen } from "lucide-react";
 import { useHub } from "./provider";
 import { Button } from "./ui/button";
 import { Bar } from "./shared";
 import { Notices } from "./portal";
-import { Mascot } from "./mascot";
+import { DeutschHubMascot } from "./deutschhub-mascot";
+import { WordOfDay } from "./word-of-day";
+import { nextSessionGreeting } from "@/lib/mascot";
 import { openLessons, openExercises } from "@/lib/open-course";
 import { today, dateLabel } from "@/lib/utils";
 export function Learner() {
   const { s } = useHub(),
     p = s.profiles.learner;
+  const [greeting, setGreeting] = useState("Hallo! Schön, dass du da bist!");
+  useEffect(() => {
+    setGreeting(nextSessionGreeting("learner"));
+  }, []);
   const progress = Math.round(
     openLessons.reduce((n, i) => n + (s.progress[i.id] || 0), 0) /
       openLessons.length,
@@ -19,18 +26,27 @@ export function Learner() {
     openLessons.find((i) => s.progress[i.id] !== 100) || openLessons[0];
   return (
     <div className="stack !gap-5">
-      <section className="card row !bg-clay text-cream sm:!p-8">
+      <section className="card row !bg-[radial-gradient(circle_at_88%_18%,#bc693f_0%,#8c4022_62%,#6a2d15_100%)] text-cream sm:!p-8 shadow-[0_14px_34px_-16px_rgba(88,22,9,0.4)] !border-clay/40">
         <div className="stack">
           <span className="font-semibold text-sm">General Learner · A1</span>
           <h1>Hallo, {p.name.split(" ")[0]}!</h1>
-          <span>Learn German at your own pace.</span>
+          <span lang="de">{greeting}</span>
           <Button asChild variant="light" className="self-start">
             <Link href={"/learner/lessons/" + next.id}>
               Open lesson <ArrowRight />
             </Link>
           </Button>
         </div>
-        <Mascot mood="study" className="w-28 hidden sm:block" />
+        <DeutschHubMascot
+          mode="badge"
+          variant="studying"
+          context="dashboard"
+          animation="welcome"
+          size="lg"
+          interactive
+          showTooltip
+          className="hidden sm:inline-flex"
+        />
       </section>
       <div className="grid2">
         <section className="card stack">
@@ -44,6 +60,20 @@ export function Learner() {
             }{" "}
             of {openExercises.length} exercises completed
           </p>
+          <DeutschHubMascot
+            mode="compact"
+            variant={progress === 100 ? "celebrating" : "waving"}
+            context="dashboard"
+            size="sm"
+            interactive
+            confetti={progress === 100}
+            message={progress === 100 ? "Super gemacht!" : "Los geht's!"}
+            subtext={
+              progress === 100
+                ? "Alle A1-Lektionen abgeschlossen."
+                : "Dein offener A1-Kurs."
+            }
+          />
         </section>
         <section className="card stack">
           <h2>My profile</h2>
@@ -102,6 +132,7 @@ export function Learner() {
           <Notices role="learner" />
         </section>
       </div>
+      <WordOfDay />
     </div>
   );
 }

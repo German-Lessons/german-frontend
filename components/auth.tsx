@@ -15,12 +15,21 @@ import { Button } from "./ui/button";
 import { Modal } from "./ui/dialog";
 import { useHub } from "./provider";
 import { Demo } from "./demo";
-import { Mascot } from "./mascot";
+import { DeutschHubMascot } from "./deutschhub-mascot";
+import { MascotBicycleScene } from "./mascot-bicycle-scene";
 export function Auth({ signup = false }: { signup?: boolean }) {
   const router = useRouter(),
     { update } = useHub(),
     [reset, ask] = useState(false),
-    [sending, send] = useState(false);
+    [sending, send] = useState(false),
+    [isDesktop, setIsDesktop] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    setIsDesktop(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
   const {
     register,
     handleSubmit,
@@ -45,12 +54,57 @@ export function Auth({ signup = false }: { signup?: boolean }) {
     });
   }
   return (
-    <main className="min-h-dvh grid lg:grid-cols-2 bg-paper">
-      <div className="hidden lg:block bg-[url(/berlin.png)] bg-cover bg-[56%_center]" />
-      <div className="flex flex-col p-5 sm:p-10 items-center">
+    <main className="min-h-dvh grid lg:grid-cols-[1.15fr_1fr] bg-paper">
+      <aside className="hidden lg:flex flex-col justify-center gap-6 p-10 xl:p-14 bg-[linear-gradient(155deg,#fbe8d4_0%,#f1d6be_58%,#e8c4a6_100%)] border-r border-sand/80">
+        {isDesktop && (
+          <MascotBicycleScene
+            mode={signup ? "signup" : "login"}
+            subtext={
+              signup
+                ? "Starte jetzt deine Reise mit DeutschHub."
+                : "Dein Begleiter für geführte Lektionen und Übungen."
+            }
+          />
+        )}
+        <div className="flex flex-wrap gap-2">
+          {["Deutsch A1 Kurse", "Interaktive Übungen", "Direktes Feedback"].map(
+            (item) => (
+              <span
+                key={item}
+                className="rounded-full border border-clay/25 bg-cream/85 px-3.5 py-1.5 text-xs font-semibold text-wine"
+              >
+                {item}
+              </span>
+            ),
+          )}
+        </div>
+      </aside>
+      <div className="flex flex-col gap-5 p-5 sm:px-10 sm:py-8 items-center portal-bg">
         <Brand />
-        <section className="max-w-md w-full py-8 my-auto">
-          <Mascot className="w-16 mx-auto" />
+        <section className="max-w-md w-full my-auto rounded-3xl border border-sand/90 bg-cream/95 p-6 sm:p-8 shadow-[0_18px_46px_-22px_rgba(60,21,12,0.28)]">
+          <div className="mb-5 lg:hidden">
+            {!isDesktop && (
+              <MascotBicycleScene
+                mode={signup ? "signup" : "login"}
+                subtext={
+                  signup
+                    ? "Starte jetzt deine Reise mit DeutschHub."
+                    : "Willkommen bei DeutschHub!"
+                }
+              />
+            )}
+          </div>
+          <div className="hidden lg:flex justify-center">
+            <DeutschHubMascot
+              mode="badge"
+              size="sm"
+              variant={signup ? "waving" : "welcome"}
+              context="auth"
+              animation="welcome"
+              interactive
+              showTooltip
+            />
+          </div>
           <h1 className="mt-4 text-center">
             {signup ? "Create a student account" : "Welcome back"}
           </h1>

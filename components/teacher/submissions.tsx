@@ -60,7 +60,7 @@ function Grade({
                 href: "assignments",
               });
           });
-          toast.success("Grade saved");
+          toast.success("Grade saved · Sehr gut!");
           close();
         }}
       >
@@ -163,7 +163,7 @@ export function Submissions() {
               {rows.slice(page * 6, page * 6 + 6).map((v) => (
                 <tr
                   key={v.id}
-                  className="flex flex-wrap items-center gap-3 py-4 lg:table-row border-t border-sand first:border-none lg:first:border-solid [&_td]:pr-2 lg:[&_td]:py-4"
+                  className="flex flex-wrap items-center gap-3 py-4 lg:table-row border-t border-sand/75 first:border-none lg:first:border-solid transition-colors hover:bg-paper/75 [&_td]:pr-2 lg:[&_td]:py-4 lg:[&_td:first-child]:pl-2 lg:[&_td:last-child]:pr-2"
                 >
                   <td className="font-semibold w-full lg:w-auto">{v.name}</td>
                   <td className="w-full lg:w-auto">{title(v)}</td>

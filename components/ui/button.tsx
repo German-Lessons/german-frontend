@@ -7,10 +7,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-wine text-cream hover:bg-clay shadow-sm",
-        outline: "border border-clay/40 text-ink bg-cream hover:bg-paper",
-        ghost: "hover:bg-sand/40 text-wine",
-        light: "bg-cream text-wine hover:bg-paper",
+        default:
+          "btn-shine bg-[linear-gradient(180deg,#6c1d0e_0%,#581609_100%)] text-cream hover:bg-[linear-gradient(180deg,#a04c2b_0%,#8c4022_100%)] shadow-[0_4px_12px_-4px_rgba(88,22,9,0.5)]",
+        outline:
+          "border border-clay/35 text-ink bg-cream hover:bg-paper hover:border-clay/65 shadow-[0_2px_6px_-2px_rgba(60,21,12,0.08)]",
+        ghost: "hover:bg-sand/50 text-wine",
+        light:
+          "btn-shine bg-cream text-wine hover:bg-[#fffdf9] shadow-[0_4px_14px_-4px_rgba(60,21,12,0.22)]",
       },
       size: {
         default: "h-11 px-5",

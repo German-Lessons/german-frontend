@@ -38,6 +38,8 @@ async function start(p: Page) {
     await btn(p, "Start simulation").click();
   await expect(p.getByText(/Monitoring active/)).toBeVisible();
   await expect(btn(p, "Chat with Fino")).toHaveCount(0);
+  await expect(btn(p, "DeutschHub Maskottchen")).toHaveCount(0);
+  await expect(p.locator("[data-mascot-floating]")).toHaveCount(0);
   await p.getByLabel("Guten Morgen", { exact: true }).check();
 }
 test("Graded activity deduplication, auto-submit, teacher release", async ({

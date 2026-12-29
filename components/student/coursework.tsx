@@ -10,6 +10,7 @@ import { Button } from "../ui/button";
 import { Dropzone } from "../dropzone";
 import { Bar } from "../shared";
 import { Confirm, Modal } from "../ui/dialog";
+import { DeutschHubMascot } from "../deutschhub-mascot";
 import { PageTitle, Tag, Empty, Attachment, Filter, Filters } from "../shared";
 export function Schedule() {
   const { s } = useHub(),
@@ -37,9 +38,12 @@ export function Schedule() {
       </PageTitle>
       <div className="stack">
         {list.map((i) => (
-          <section key={i.id} className="card row">
+          <section
+            key={i.id}
+            className="card card-hover group row border-l-4 border-l-clay/70"
+          >
             <div className="flex items-center gap-4">
-              <div className="iconbox">
+              <div className="iconbox group-hover:scale-110 group-hover:bg-wine group-hover:text-cream">
                 <CalendarDays />
               </div>
               <div>
@@ -145,6 +149,24 @@ function Submit({ item, close }: { item: Item; close: () => void }) {
         )}
         {sub && !retry ? (
           <>
+            <DeutschHubMascot
+              mode="compact"
+              size="sm"
+              variant={sub.marks != null ? "celebrating" : "welcome"}
+              context="assignments"
+              animation="celebrate"
+              confetti={sub.marks == null}
+              message={
+                sub.marks != null
+                  ? "Prima! Feedback ist da."
+                  : "Super gemacht! Abgabe erhalten."
+              }
+              subtext={
+                sub.marks != null
+                  ? "Schau dir die Hinweise an."
+                  : "Warte auf das Feedback."
+              }
+            />
             <h3>
               Your submission{" "}
               {sub.version && sub.version > 1 ? "· Version " + sub.version : ""}
@@ -168,6 +190,14 @@ function Submit({ item, close }: { item: Item; close: () => void }) {
           </>
         ) : (
           <>
+            <DeutschHubMascot
+              mode="compact"
+              size="sm"
+              variant="studying"
+              context="assignments"
+              message="Schreib einfach los!"
+              subtext="Lade deine Arbeit hier hoch."
+            />
             {retry && (
               <span className="tag">Replacing previous submission</span>
             )}
@@ -248,7 +278,7 @@ export function Assignments() {
       </Filters>
       <div className="stack">
         {items.map((i) => (
-          <section key={i.id} className="card row">
+          <section key={i.id} className="card card-hover row">
             <div>
               <h2>{i.title}</h2>
               <p className="muted mt-1">

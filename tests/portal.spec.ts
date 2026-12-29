@@ -13,6 +13,9 @@ test("Student demo, chat, lesson, timed test and result", async ({
   await button(p, "Demo VIT Student").click();
   await expect(p.getByRole("heading", { name: /Hallo,/ })).toBeVisible();
   await p.screenshot({ path: ".tmp/student.png" });
+  if (!(await button(p, "Chat with Fino").isVisible())) {
+    await button(p, "DeutschHub Maskottchen").click();
+  }
   await button(p, "Chat with Fino").click();
   await button(p, "How do I say hello?").click();
   await expect(p.getByText(/during the day/)).toBeVisible();
@@ -73,21 +76,21 @@ test("Teacher creates, publishes, edits and deletes a draft exam", async ({
 }) => {
   await visit(p, "/teacher/exams", "Exam schedule");
   await button(p, "Add exam").click();
-  await p.getByLabel("Subject").fill("A2 listening final");
+  await p.getByLabel("Subject").fill("A1 listening final");
   await p.getByLabel("Location or mode").fill("Online");
   await button(p, "Save draft").click();
   await button(p, "Publish").first().click();
   await button(p, "Confirm").click();
   await expect(p.getByText(/Mock notification/)).toBeVisible();
   await visit(p, "/student/exams", "Exam schedule");
-  await expect(p.getByText("A2 listening final")).toBeVisible();
+  await expect(p.getByText("A1 listening final")).toBeVisible();
   await visit(p, "/teacher/exams", "Exam schedule");
-  await button(p, "Edit A2 listening final").click();
-  await p.getByLabel("Subject").fill("A2 listening retake");
+  await button(p, "Edit A1 listening final").click();
+  await p.getByLabel("Subject").fill("A1 listening retake");
   await button(p, "Save changes").click();
-  await button(p, "Delete A2 listening retake").click();
+  await button(p, "Delete A1 listening retake").click();
   await button(p, "Confirm").click();
-  await expect(p.getByText("A2 listening retake", { exact: true })).toHaveCount(
+  await expect(p.getByText("A1 listening retake", { exact: true })).toHaveCount(
     0,
   );
 });

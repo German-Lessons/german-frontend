@@ -11,7 +11,8 @@ import { useHub } from "../provider";
 import { PageTitle, Bar, Empty } from "../shared";
 import { Button } from "../ui/button";
 import { Confirm } from "../ui/dialog";
-import { Mascot } from "../mascot";
+import { DeutschHubMascot } from "../deutschhub-mascot";
+import { pickMessage, MASCOT_ENCOURAGEMENTS } from "@/lib/mascot";
 import { toast } from "sonner";
 export function Answer({
   question: q,
@@ -33,10 +34,10 @@ export function Answer({
           <label
             key={i}
             className={
-              "actions !flex-nowrap p-4 rounded-xl border cursor-pointer " +
+              "actions !flex-nowrap p-4 rounded-xl border cursor-pointer transition-all duration-150 " +
               (answer === o
-                ? "bg-sand/50 border-clay"
-                : "border-sand hover:bg-paper")
+                ? "bg-[linear-gradient(135deg,#f6e7d6,#efd8bf)] border-clay shadow-[0_4px_12px_-6px_rgba(140,64,34,0.35)] translate-x-0.5"
+                : "border-sand bg-[#fffdf9] hover:bg-paper hover:border-clay/45 hover:translate-x-0.5")
             }
           >
             <input
@@ -163,17 +164,34 @@ function Quiz({
         detail="Please return to the list and choose another activity."
       />
     );
-  if (done)
+  if (done) {
+    const maxScore = total(qs);
+    const strong = (a.score ?? 0) * 2 >= maxScore;
     return (
       <div className="stack max-w-3xl mx-auto">
         <div className="card text-center stack items-center">
-          <Mascot mood="star" />
-          <h1>{a.score === total(qs) ? "Ausgezeichnet!" : "Gut gemacht!"}</h1>
+          <DeutschHubMascot
+            mode="scene"
+            variant={strong ? "celebrating" : "motivational"}
+            context={test ? "tests" : "exercises"}
+            animation={strong ? "celebrate" : "welcome"}
+            confetti={strong}
+            interactive
+            message={
+              a.score === maxScore
+                ? "Super gemacht! Alles richtig!"
+                : strong
+                  ? "Super gemacht! Weiter so!"
+                  : "Du schaffst das! Weiter üben."
+            }
+            className="w-full max-w-lg"
+          />
+          <h1>{a.score === maxScore ? "Ausgezeichnet!" : "Gut gemacht!"}</h1>
           <p>
             {item.title} · Attempt {a.count}
           </p>
           <strong className="text-4xl text-clay">
-            {a.score} / {total(qs)}
+            {a.score} / {maxScore}
           </strong>
           <div className="actions">
             <Button variant="outline" asChild>
@@ -215,7 +233,13 @@ function Quiz({
         {qs.map((v, j) => {
           const ok = correct(v, a.answers[j]);
           return (
-            <section key={j} className="card stack">
+            <section
+              key={j}
+              className={
+                "card stack border-l-4 " +
+                (ok ? "border-l-[#5f7c3e]" : "border-l-clay")
+              }
+            >
               <h3 className="flex gap-3">
                 {ok ? (
                   <CheckCircle2 className="shrink-0" />
@@ -232,27 +256,44 @@ function Quiz({
               <p>
                 <b>{ok ? "Correct" : "Incorrect"}</b> · {explanation(v)}
               </p>
+              {!ok && (
+                <p lang="de" className="text-xs font-semibold text-clay">
+                  {pickMessage(MASCOT_ENCOURAGEMENTS, j)}
+                </p>
+              )}
             </section>
           );
         })}
       </div>
     );
+  }
   return (
     <div className="max-w-3xl mx-auto">
       <PageTitle
         title={item.title}
         info={n + " of " + qs.length + " answered · Saved in this tab"}
       >
-        {test ? (
-          <span className="actions font-semibold tabular-nums">
-            <Clock />
-            {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
-          </span>
-        ) : (
-          <Button variant="outline" onClick={close}>
-            Save & exit
-          </Button>
-        )}
+        <div className="actions">
+          <DeutschHubMascot
+            mode="badge"
+            size="xs"
+            variant="thinking"
+            context={test ? "tests" : "exercises"}
+            animation="thinking"
+            interactive
+            className="hidden sm:inline-flex"
+          />
+          {test ? (
+            <span className="actions font-semibold tabular-nums">
+              <Clock />
+              {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
+            </span>
+          ) : (
+            <Button variant="outline" onClick={close}>
+              Save & exit
+            </Button>
+          )}
+        </div>
       </PageTitle>
       <div className="card stack">
         <p className="muted">

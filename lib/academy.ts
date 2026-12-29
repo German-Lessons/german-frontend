@@ -191,7 +191,7 @@ export function starterTests(base: Item) {
       id: "graded-" + (i + 1),
       title,
       graded: true,
-      group: ["A2 · Berlin", "A1 · Hamburg", "B1 · Munich"][i],
+      group: ["A1 · Berlin", "A1 · Hamburg", "A1 · Munich"][i],
       published: true,
       topic: "Introductions",
       minutes: 15,
@@ -216,16 +216,59 @@ export function starterTests(base: Item) {
     }),
   );
 }
-export function migrate(old: State, fresh: State): State {
-  if (old.school) return old;
+const toA1Group = (name: string) =>
+  name === "A2 · Berlin"
+    ? "A1 · Berlin"
+    : name === "B1 · Munich"
+      ? "A1 · Munich"
+      : name;
+const toA1Text = (text: string) =>
+  text
+    .replaceAll("A2 · Berlin", "A1 · Berlin")
+    .replaceAll("B1 · Munich", "A1 · Munich")
+    .replaceAll("A2 oral assessment", "A1 oral assessment")
+    .replaceAll("German A2", "German A1");
+function normalizeToA1(state: State): State {
   return {
-    ...old,
-    school: fresh.school,
-    activity: { ...fresh.activity, ...old.activity },
-    profiles: { ...fresh.profiles, ...old.profiles },
-    items: [...old.items, ...fresh.items.filter((i) => i.graded)],
-    notices: [...old.notices, ...fresh.notices.filter((n) => n.category)],
+    ...state,
+    profiles: {
+      ...state.profiles,
+      student: {
+        ...state.profiles.student,
+        detail: toA1Group(state.profiles.student.detail),
+      },
+    },
+    school: {
+      ...state.school,
+      groups: state.school.groups.map((g) => ({
+        ...g,
+        name: toA1Group(g.name),
+      })),
+    },
+    items: state.items.map((i) => ({
+      ...i,
+      group: toA1Group(i.group),
+      title: toA1Text(i.title),
+      topic: toA1Text(i.topic),
+    })),
+    activity: {
+      ...state.activity,
+      teacher: state.activity.teacher.map(toA1Text),
+    },
   };
+}
+export function migrate(old: State, fresh: State): State {
+  const base = old.school
+    ? old
+    : {
+        ...old,
+        school: fresh.school,
+        activity: { ...fresh.activity, ...old.activity },
+        profiles: { ...fresh.profiles, ...old.profiles },
+        items: [...old.items, ...fresh.items.filter((i) => i.graded)],
+        notices: [...old.notices, ...fresh.notices.filter((n) => n.category)],
+      };
+  return normalizeToA1(base);
 }
 // TODO Replace local summaries with Supabase PostgreSQL queries scoped by RLS and server-side role protection.
 export function report(s: State, group: string, test: Item | undefined) {

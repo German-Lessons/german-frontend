@@ -13,6 +13,7 @@ import { Item, visible } from "@/lib/data";
 import { useHub } from "../provider";
 import { Filter, Filters, Tag, PageTitle, Bar, Empty, Pager } from "../shared";
 import { Button } from "../ui/button";
+import { DeutschHubMascot } from "../deutschhub-mascot";
 import { Exercise } from "./quiz";
 export function Catalog({
   kind,
@@ -58,11 +59,35 @@ export function Catalog({
               ? "Check your understanding with a timed test."
               : "Practice as often as you like."
         }
-      />
+      >
+        <DeutschHubMascot
+          mode="badge"
+          size="sm"
+          variant={lesson ? "studying" : test ? "motivational" : "thinking"}
+          context={lesson ? "lessons" : test ? "tests" : "exercises"}
+          animation={lesson ? "idle" : test ? "idle" : "thinking"}
+          interactive
+          showTooltip
+          className="hidden sm:inline-flex"
+        />
+      </PageTitle>
       {test && (
         <Link href="/student/graded-tests" className="link mb-5 inline-block">
           View graded tests
         </Link>
+      )}
+      {!lesson && !test && (
+        <DeutschHubMascot
+          mode="compact"
+          size="md"
+          variant="thinking"
+          context="exercises"
+          animation="thinking"
+          interactive
+          message="Denk gut nach!"
+          subtext="Wähle eine Übung und probier es aus."
+          className="mb-5"
+        />
       )}
       <Filters
         search={q}
@@ -96,9 +121,17 @@ export function Catalog({
             p = s.progress[i.id] || 0,
             a = s.attempts[i.id];
           return (
-            <article id={i.id} key={i.id} className="card stack">
+            <article
+              id={i.id}
+              key={i.id}
+              className="card card-hover group stack relative overflow-hidden"
+            >
+              <div
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,transparent,#bc693f,transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              />
               <div className="row">
-                <div className="iconbox">
+                <div className="iconbox group-hover:scale-110 group-hover:bg-wine group-hover:text-cream">
                   <Icon />
                 </div>
                 <Tag text={st} />

@@ -6,12 +6,25 @@ import { useHub } from "./provider";
 import { Button } from "./ui/button";
 import { Modal } from "./ui/dialog";
 import { Mascot } from "./mascot";
-export function Chat() {
+export function Chat({
+  open: controlledOpen,
+  onOpenChange,
+  hideTrigger = false,
+}: {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  hideTrigger?: boolean;
+} = {}) {
   const { s, update } = useHub(),
-    [open, show] = useState(false),
+    [localOpen, setLocalOpen] = useState(false),
     [msg, set] = useState(""),
     [busy, wait] = useState(false),
     bottom = useRef<HTMLDivElement>(null);
+  const open = controlledOpen ?? localOpen;
+  const show = (next: boolean) => {
+    setLocalOpen(next);
+    onOpenChange?.(next);
+  };
   useEffect(() => {
     if (open)
       requestAnimationFrame(() =>
@@ -36,13 +49,15 @@ export function Chat() {
   }
   return (
     <>
-      <button
-        aria-label="Chat with Fino"
-        className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-20 size-14 sm:size-16 rounded-full bg-wine shadow-xl border-2 border-cream grid place-items-center hover:scale-105"
-        onClick={() => show(true)}
-      >
-        <Mascot mood="chat" className="w-11" />
-      </button>
+      {!hideTrigger && (
+        <button
+          aria-label="Chat with Fino"
+          className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-20 size-14 sm:size-16 rounded-full bg-wine shadow-xl border-2 border-cream grid place-items-center hover:scale-105"
+          onClick={() => show(true)}
+        >
+          <Mascot mood="chat" className="w-11" />
+        </button>
+      )}
       <Modal
         open={open}
         close={() => show(false)}

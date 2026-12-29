@@ -9,12 +9,15 @@ type Store = {
   s: State;
   update: (edit: (draft: State) => void) => void;
   ready: boolean;
+  mascotMotion: boolean;
+  setMascotMotion: (enabled: boolean) => void;
 };
 const Context = createContext<Store | null>(null);
 export const useHub = () => useContext(Context)!;
 export function Provider({ children }: { children: React.ReactNode }) {
   const [s, set] = useState(seed),
-    [ready, start] = useState(false);
+    [ready, start] = useState(false),
+    [mascotMotion, setMotion] = useState(true);
   useEffect(() => {
     try {
       const data = repository.read();
@@ -23,11 +26,24 @@ export function Provider({ children }: { children: React.ReactNode }) {
         n.time ??= Date.now() - (i + 1) * 3600000;
       });
       set(classroom);
+      const savedMotion = localStorage.getItem("dh.mascotMotion");
+      if (savedMotion === "off") setMotion(false);
     } catch {
       toast.error("Could not restore the demo. Starting fresh.");
     }
     start(true);
   }, []);
+  useEffect(() => {
+    document.documentElement.dataset.mascotMotion = mascotMotion ? "on" : "off";
+  }, [mascotMotion]);
+  function setMascotMotion(enabled: boolean) {
+    setMotion(enabled);
+    try {
+      localStorage.setItem("dh.mascotMotion", enabled ? "on" : "off");
+    } catch {
+      // Ignore storage quota or privacy-mode errors for UI preferences.
+    }
+  }
   useEffect(() => {
     if (ready)
       try {
@@ -44,8 +60,12 @@ export function Provider({ children }: { children: React.ReactNode }) {
     });
   }
   return (
-    <Context.Provider value={{ s, update, ready }}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    <Context.Provider
+      value={{ s, update, ready, mascotMotion, setMascotMotion }}
+    >
+      <MotionConfig reducedMotion={mascotMotion ? "user" : "always"}>
+        {children}
+      </MotionConfig>
       <Toaster
         position="top-center"
         toastOptions={{

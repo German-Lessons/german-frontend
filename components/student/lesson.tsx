@@ -17,6 +17,7 @@ import { useHub } from "../provider";
 import { Empty, Attachment, PageTitle, Bar } from "../shared";
 import { Button } from "../ui/button";
 import { Mascot } from "../mascot";
+import { DeutschHubMascot } from "../deutschhub-mascot";
 import { toast } from "sonner";
 type Speed = "Normal" | "Slow";
 const secondsPerWord = 5;
@@ -79,7 +80,7 @@ function VocabularyRow({
   const [word, meaning] = entry.split(" = ");
   const [lastSpeed, setLastSpeed] = useState<Speed>("Normal");
   return (
-    <div className="row text-sm">
+    <div className="row-hover row text-sm">
       <div className="flex flex-col flex-1 min-w-24">
         <strong lang="de">{word}</strong>
         {meaning}
@@ -156,7 +157,7 @@ function Media({
       <audio controls src={url} className="w-full" />
     ) : null;
   return (
-    <div className="bg-wine text-cream rounded-xl p-5 text-center">
+    <div className="bg-[radial-gradient(circle_at_50%_18%,#8c4022_0%,#581609_58%,#3c150c_100%)] text-cream rounded-2xl p-5 sm:p-6 text-center border border-clay/35 shadow-[inset_0_1px_0_rgba(255,249,241,0.14),0_12px_28px_-14px_rgba(60,21,12,0.5)]">
       <span className="text-xs uppercase tracking-widest text-sand">
         {second === length ? (
           <span className="inline-flex items-center gap-2">
@@ -300,7 +301,24 @@ export function Lesson({
             </div>
           )}
           {p === 100 && !video ? (
-            <Empty success title="Sehr gut!" detail="Lesson completed." />
+            <div className="stack">
+              <DeutschHubMascot
+                mode="scene"
+                variant="celebrating"
+                context="lesson-detail"
+                animation="celebrate"
+                confetti
+                interactive
+                message="Super gemacht!"
+                subtext="Weiter so!"
+              />
+              <Empty
+                hideMascot
+                success
+                title="Sehr gut!"
+                detail="Lesson completed."
+              />
+            </div>
           ) : (
             <div className="card stack">
               {reviewing && (
@@ -311,8 +329,20 @@ export function Lesson({
               <h2>{progress}% complete</h2>
               <Bar value={progress} />
               {video === "confirmed" ? (
-                <div className="actions text-wine font-semibold" role="status">
-                  <Check size={18} /> Lesson completed
+                <div className="stack">
+                  <div className="actions text-wine font-semibold" role="status">
+                    <Check size={18} /> Lesson completed
+                  </div>
+                  <DeutschHubMascot
+                    mode="scene"
+                    variant="celebrating"
+                    context="lesson-detail"
+                    animation="celebrate"
+                    confetti
+                    interactive
+                    message="Super gemacht!"
+                    subtext="Weiter so!"
+                  />
                 </div>
               ) : (
                 <Button
@@ -351,6 +381,17 @@ export function Lesson({
                 </Button>
               )}
             </div>
+          )}
+          {p !== 100 && video !== "confirmed" && (
+            <DeutschHubMascot
+              mode="compact"
+              variant="studying"
+              context="lesson-detail"
+              size="sm"
+              interactive
+              message={reviewing ? "Noch einmal! Du schaffst das." : "Lies langsam und klar."}
+              subtext="Sprich die Wörter laut."
+            />
           )}
         </div>
       </div>

@@ -21,14 +21,14 @@ export function Modal({
   return (
     <Dialog.Root open={open} onOpenChange={(v) => !v && close()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/40 backdrop-blur-sm fade" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-[#2b1008]/45 backdrop-blur-[5px] fade" />
         <Dialog.Content
           aria-describedby={undefined}
           className={cn(
-            "fixed z-50 left-1/2 top-1/2 w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 max-h-[90dvh] overflow-y-auto rounded-2xl bg-cream shadow-xl p-6 fade",
+            "fixed z-50 left-1/2 top-1/2 w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 max-h-[90dvh] overflow-y-auto rounded-2xl border border-sand/90 bg-cream/98 shadow-[0_24px_60px_-20px_rgba(43,16,8,0.45)] p-6 fade",
             wide ? "max-w-2xl" : "max-w-md",
             drawer &&
-              "left-auto right-0 top-0 translate-x-0 translate-y-0 rounded-none h-dvh max-h-dvh flex flex-col",
+              "left-auto right-0 top-0 translate-x-0 translate-y-0 rounded-none border-y-0 border-r-0 h-dvh max-h-dvh flex flex-col",
           )}
         >
           <div className="flex items-center justify-between mb-5 gap-3">

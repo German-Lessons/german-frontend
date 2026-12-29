@@ -18,7 +18,7 @@ Visit [localhost:3000](http://localhost:3000). Select **Try demo** and pick **De
 1. As a student, open the next lesson, play the vocabulary slides, mark it complete and try a timed test. Revisit the results to review answers.
 2. Open **Assignments** and attach a small sample file to **Postcard from Berlin**.
 3. Log out, sign in as a teacher and open **Submissions**. Review the work, enter a mark out of 100 and save feedback.
-4. Create a test, assignment or exam for **A2 · Berlin**. Drafts stay in the teacher portal until published.
+4. Create a test, assignment or exam for **A1 · Berlin**. Drafts stay in the teacher portal until published.
 5. Log out and sign in as a student to see the notification, published material and feedback. Open Fino to try a sample conversation.
 
 ## Phase 2 demonstration

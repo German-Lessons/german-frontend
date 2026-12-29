@@ -66,7 +66,8 @@ export function Inbox({ role, close }: { role: Role; close: () => void }) {
           <article
             key={n.i}
             className={
-              "tile stack " + (!n.read ? "border-l-4 border-clay" : "")
+              "tile stack transition-all hover:border-clay/40 hover:shadow-sm " +
+              (!n.read ? "border-l-4 border-l-clay bg-[#fffaf2]" : "")
             }
           >
             <div className="row">

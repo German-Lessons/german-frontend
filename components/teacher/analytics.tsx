@@ -32,7 +32,7 @@ function Ring({
   title: string;
 }) {
   return (
-    <section className="card flex flex-wrap items-center gap-4">
+    <section className="card card-hover flex flex-wrap items-center gap-4">
       <div className="relative">
         <PieChart width={118} height={118}>
           <Pie
@@ -282,8 +282,11 @@ export function Analytics() {
                 </thead>
                 <tbody>
                   {rows.map((r) => (
-                    <tr key={r.user.id} className="border-t border-sand">
-                      <td className="py-3">{r.user.name}</td>
+                    <tr
+                      key={r.user.id}
+                      className="border-t border-sand/70 transition-colors hover:bg-paper/75"
+                    >
+                      <td className="py-3 pl-2">{r.user.name}</td>
                       <td>
                         <Tag
                           text={r.attempted ? "Submitted" : "Not attempted"}

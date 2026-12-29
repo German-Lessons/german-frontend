@@ -33,8 +33,8 @@ export function Dropzone({
         choose(e.dataTransfer.files[0]);
       }}
       className={
-        "relative flex flex-col items-center gap-2 p-5 text-center rounded-xl border-2 border-dashed border-clay/50 focus-within:ring-2 ring-clay hover:bg-paper " +
-        (over ? "bg-sand" : "")
+        "relative flex flex-col items-center gap-2 p-6 text-center rounded-2xl border-2 border-dashed border-clay/45 bg-[#fffcf7] focus-within:ring-2 ring-clay hover:bg-paper hover:border-clay hover:shadow-sm transition-all cursor-pointer " +
+        (over ? "bg-sand/60 border-wine scale-[1.01]" : "")
       }
     >
       <UploadCloud className="text-clay" />

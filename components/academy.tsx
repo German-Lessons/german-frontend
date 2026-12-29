@@ -18,13 +18,23 @@ import { PageTitle, Filters, Filter, Pager, Empty, Tag, Bar } from "./shared";
 import { Modal, Confirm } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { Avatar } from "./portal";
+import { DeutschHubMascot } from "./deutschhub-mascot";
 export function Metrics({ rows }: { rows: [string, string | number][] }) {
   return (
     <div className="grid grid-cols-2 xl:grid-cols-3 gap-4">
       {rows.map(([label, n]) => (
-        <div className="card stack !gap-1" key={label}>
-          <span className="muted">{label}</span>
-          <strong className="text-3xl tracking-tight text-wine">{n}</strong>
+        <div
+          className="card card-hover relative overflow-hidden stack !gap-1"
+          key={label}
+        >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-6 -top-6 size-20 rounded-full bg-clay/10 blur-2xl"
+          />
+          <span className="muted relative">{label}</span>
+          <strong className="relative text-3xl tracking-tight tabular-nums text-wine">
+            {n}
+          </strong>
         </div>
       ))}
     </div>
@@ -147,7 +157,7 @@ export function Classes({ admin = false }: { admin?: boolean }) {
           {list.map((r) => (
             <button
               key={r.code}
-              className="card stack text-left hover:shadow-md hover:-translate-y-0.5"
+              className="card card-hover group stack text-left"
               onClick={() => {
                 pick(r.name);
                 search("");
@@ -269,7 +279,7 @@ export function Classes({ admin = false }: { admin?: boolean }) {
         {list
           .slice(page * 8, page * 8 + 8)
           .map(({ user: u, percent, attempted }) => (
-            <div className="row" key={u.id}>
+            <div className="row-hover row" key={u.id}>
               <button
                 onClick={() => set(u)}
                 className="flex text-left gap-3 items-center hover:text-clay"
@@ -428,7 +438,7 @@ export function UsersPage() {
       </Filters>
       <div className="card lines">
         {list.slice(page * 8, page * 8 + 8).map((a) => (
-          <div className="row" key={a.id}>
+          <div className="row-hover row" key={a.id}>
             <button
               onClick={() => set(a)}
               className="text-left flex items-center gap-3 hover:text-clay"
@@ -585,10 +595,21 @@ export function Admin() {
     users = s.school.accounts;
   return (
     <div className="stack !gap-5">
-      <section className="card !bg-ink text-cream row">
-        <div>
-          <span className="text-sm text-sand">Restricted workspace · Demo</span>
-          <h1 className="mt-2">Administration</h1>
+      <section className="card !bg-[radial-gradient(circle_at_90%_15%,#6a2918_0%,#3c150c_65%,#280c06_100%)] text-cream row !border-clay/35 shadow-[0_14px_34px_-16px_rgba(40,12,6,0.5)]">
+        <div className="flex items-center gap-4">
+          <DeutschHubMascot
+            mode="badge"
+            variant="welcome"
+            context="admin"
+            animation="idle"
+            size="xs"
+            interactive
+            className="hidden sm:inline-flex"
+          />
+          <div>
+            <span className="text-sm text-sand">Restricted workspace · Demo</span>
+            <h1 className="mt-2">Administration</h1>
+          </div>
         </div>
         <ShieldCheck size={46} />
       </section>

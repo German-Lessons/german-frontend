@@ -106,7 +106,8 @@ export function Manage({
       verb +
         " · " +
         item.title +
-        (publish && exam ? " · Mock notification sent to " + item.group : ""),
+        (publish && exam ? " · Mock notification sent to " + item.group : "") +
+        (publish ? " · Prima!" : ""),
     );
     act(undefined);
     if (!old) {
@@ -185,9 +186,9 @@ export function Manage({
       </Filters>
       <div className="stack">
         {list.slice(start * 6, start * 6 + 6).map((i) => (
-          <article className="card row" key={i.id}>
+          <article className="card card-hover group row" key={i.id}>
             <div className="flex gap-4 items-center">
-              <div className="iconbox hidden sm:flex">
+              <div className="iconbox hidden sm:flex group-hover:scale-105 group-hover:bg-wine group-hover:text-cream">
                 {exam ? <CalendarDays /> : <FileText />}
               </div>
               <div>

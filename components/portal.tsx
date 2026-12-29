@@ -43,6 +43,8 @@ import { Loading, Empty } from "./shared";
 import { useHub } from "./provider";
 import { Brand } from "./brand";
 import { Chat } from "./chat";
+import { FloatingMascot } from "./deutschhub-mascot";
+import { getMascotRouteConfig, isMascotSuppressed } from "@/lib/mascot";
 const icons = {
   Classes: University,
   "Graded tests": ClipboardCheck,
@@ -125,12 +127,19 @@ export function Portal({
     { s, update, ready } = useHub(),
     [small, collapse] = useState(false),
     [mobile, show] = useState(false),
-    [bell, ring] = useState(false);
+    [bell, ring] = useState(false),
+    [chatOpen, setChatOpen] = useState(false);
   const [adminOK, allow] = useState(false);
   useEffect(() => {
     if (role === "admin")
       allow(sessionStorage.getItem("dh.adminPreview") === "yes");
   }, [role]);
+  const running = Object.values(s.school.runs).find((r) => !r.submitted);
+  const mascotHidden = isMascotSuppressed(path, !!running);
+  const mascotRoute = getMascotRouteConfig(path, role);
+  useEffect(() => {
+    if (mascotHidden && chatOpen) setChatOpen(false);
+  }, [mascotHidden, chatOpen]);
   const general = role === "learner",
     admin = role === "admin",
     student = role === "student",
@@ -206,11 +215,10 @@ export function Portal({
         </section>
       </main>
     );
-  const running = Object.values(s.school.runs).find((r) => !r.submitted);
   if (student && running) {
     if (path !== "/student/graded-tests/" + running.test.id)
       return (
-        <Empty title="Graded test in progress">
+        <Empty hideMascot title="Graded test in progress">
           <Link
             className="link"
             href={"/student/graded-tests/" + running.test.id}
@@ -242,9 +250,10 @@ export function Portal({
               onClick={() => show(false)}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex gap-3 items-center rounded-xl h-12 px-4 text-sm font-medium hover:bg-cream/15",
-                mini && "justify-center px-0",
-                active && "bg-cream text-wine hover:bg-paper",
+                "flex gap-3 items-center rounded-xl h-12 px-4 text-sm font-medium transition-all hover:bg-cream/15",
+                mini ? "justify-center px-0" : "hover:translate-x-0.5",
+                active &&
+                  "bg-cream text-wine hover:bg-paper hover:translate-x-0 shadow-[0_4px_14px_-6px_rgba(24,8,4,0.45)]",
               )}
             >
               <Icon size={19} />
@@ -256,8 +265,8 @@ export function Portal({
     );
   }
   return (
-    <div className="min-h-dvh bg-[#f0e6dc]">
-      <header className="h-[72px] px-2 sm:px-6 flex justify-between gap-2 sticky top-0 bg-cream border-b border-sand z-30">
+    <div className="min-h-dvh portal-bg">
+      <header className="h-[72px] px-2 sm:px-6 flex justify-between gap-2 sticky top-0 bg-cream/90 backdrop-blur-md border-b border-sand/90 shadow-[0_2px_16px_-10px_rgba(60,21,12,0.2)] z-30">
         <div className="actions !flex-nowrap">
           <Button
             aria-label="Open navigation"
@@ -291,7 +300,7 @@ export function Portal({
           >
             <Bell />
             {unread > 0 && (
-              <span className="absolute rounded-full bg-clay size-2 right-2 top-2" />
+              <span className="absolute rounded-full bg-clay size-2.5 right-1.5 top-1.5 ring-2 ring-cream mascot-sparkle" />
             )}
           </Button>
           <Dropdown.Root>
@@ -312,7 +321,7 @@ export function Portal({
               <Dropdown.Content
                 align="end"
                 sideOffset={10}
-                className="z-50 bg-cream p-2 rounded-xl border border-sand shadow-xl text-sm min-w-52"
+                className="z-50 bg-cream/95 backdrop-blur-md p-2 rounded-2xl border border-sand shadow-[0_18px_40px_-14px_rgba(60,21,12,0.28)] text-sm min-w-52 fade"
               >
                 {(
                   [
@@ -344,14 +353,14 @@ export function Portal({
       <div className="flex">
         <aside
           className={cn(
-            "hidden lg:block sticky top-[72px] h-[calc(100dvh-72px)] overflow-y-auto shrink-0 py-7 px-4 text-cream transition-all duration-200",
+            "hidden lg:block sticky top-[72px] h-[calc(100dvh-72px)] overflow-y-auto shrink-0 py-7 px-4 text-cream transition-all duration-200 shadow-[4px_0_24px_-16px_rgba(60,21,12,0.45)]",
             general
-              ? "bg-clay"
+              ? "bg-[linear-gradient(180deg,#9c4a29_0%,#7e371b_100%)]"
               : admin
-                ? "bg-ink border-r-4 border-clay"
+                ? "bg-[linear-gradient(180deg,#43190f_0%,#2b0e08_100%)] border-r-4 border-clay"
                 : student
-                  ? "bg-ink"
-                  : "bg-wine",
+                  ? "bg-[linear-gradient(180deg,#471a10_0%,#2d0f09_100%)]"
+                  : "bg-[linear-gradient(180deg,#671b0d_0%,#461107_100%)]",
             small ? "w-20" : "w-60",
           )}
         >
@@ -401,9 +410,9 @@ export function Portal({
           )}
           <motion.div
             key={path}
-            initial={{ opacity: 0.6, y: 5 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             {children}
           </motion.div>
@@ -425,7 +434,18 @@ export function Portal({
         {nav(false)}
       </Modal>
       {bell && <Inbox role={role} close={() => ring(false)} />}
-      {student && !path.startsWith("/student/graded-tests/") && <Chat />}
+      {!mascotHidden && (
+        <FloatingMascot
+          role={role}
+          variant={mascotRoute.variant}
+          context={mascotRoute.context}
+          subtle={mascotRoute.subtle}
+          onOpenChat={student ? () => setChatOpen(true) : undefined}
+        />
+      )}
+      {student && !mascotHidden && (
+        <Chat hideTrigger open={chatOpen} onOpenChange={setChatOpen} />
+      )}
     </div>
   );
 }

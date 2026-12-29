@@ -71,7 +71,9 @@ export function GradedList() {
             </article>
           );
         })}
-        {!list.length && <Empty title="No graded tests scheduled" />}
+        {!list.length && (
+          <Empty hideMascot title="No graded tests scheduled" />
+        )}
       </div>
     </>
   );
@@ -99,7 +101,7 @@ export function Graded({ id }: { id: string }) {
       );
   if (run?.sample || !test?.questions.length)
     return (
-      <Empty title="Test unavailable">
+      <Empty hideMascot title="Test unavailable">
         <Link className="link" href="/student/graded-tests">
           All graded tests
         </Link>
@@ -110,6 +112,7 @@ export function Graded({ id }: { id: string }) {
   return (
     <div className="max-w-2xl mx-auto">
       <Empty
+        hideMascot
         title={
           run.events.length >= 3
             ? "Third warning · Test auto-submitted"

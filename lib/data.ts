@@ -8,7 +8,7 @@ export type Profile = {
   bio: string;
 };
 export type Kind = "lectures" | "assignments" | "exams" | "exercises" | "tests";
-export const classes = ["A2 · Berlin", "A1 · Hamburg", "B1 · Munich"];
+export const classes = ["A1 · Berlin", "A1 · Hamburg", "A1 · Munich"];
 export const types = [
   "Multiple choice",
   "Fill in the blank",
@@ -276,11 +276,11 @@ export function seed(): State {
   );
   [
     "Listening & comprehension",
-    "A2 oral assessment",
+    "A1 oral assessment",
     "Written German",
     "Reading skills",
   ].forEach((title, i) =>
-    add("exams", "x" + i, title, "German A2", {
+    add("exams", "x" + i, title, "German A1", {
       date: today([4, 9, 16, -2][i]),
       time: ["10:30", "14:00", "09:00", "12:00"][i],
       place: i === 1 ? "Online · Live classroom" : "Room 20" + (i + 1),
@@ -322,7 +322,7 @@ export function seed(): State {
       student: {
         name: "Sofia Patel",
         email: "sofia@example.com",
-        detail: "A2 · Berlin",
+        detail: "A1 · Berlin",
         bio: "I want to speak German with confidence when I travel.",
       },
       teacher: {
@@ -432,7 +432,7 @@ export function seed(): State {
       teacher: [
         "Published Postcard from Berlin",
         "Graded Meet my family",
-        "Added A2 oral assessment",
+        "Added A1 oral assessment",
       ],
     },
   };

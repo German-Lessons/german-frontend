@@ -149,7 +149,7 @@ export function Monitoring() {
         title="Monitoring & results"
         info="Review graded attempts and release results."
       />
-      <div className="card flex gap-4 mb-5">
+      <div className="card flex gap-4 mb-5 border-l-4 border-l-clay/70">
         <ShieldCheck className="shrink-0 text-clay" />
         <p className="text-sm">
           Recorded activity can have innocent explanations. Review the timeline
@@ -166,7 +166,7 @@ export function Monitoring() {
       </Filters>
       <div className="stack">
         {list.map((r) => (
-          <article className="card row" key={r.test.id}>
+          <article className="card card-hover row" key={r.test.id}>
             <div className="stack !gap-2">
               <div className="actions">
                 <h2>{r.name}</h2>

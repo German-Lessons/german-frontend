@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
-import { Mascot } from "./mascot";
+import { DeutschHubMascot } from "./deutschhub-mascot";
+import type { MascotVariant } from "@/lib/mascot";
 import { Button } from "./ui/button";
 import { filename, storage } from "@/lib/services";
 import { cn } from "@/lib/utils";
@@ -7,29 +8,61 @@ export function Empty({
   title = "Nothing here yet",
   detail,
   success = false,
+  hideMascot = false,
+  mascotVariant,
   children,
 }: {
   title?: string;
   detail?: string;
   success?: boolean;
+  hideMascot?: boolean;
+  mascotVariant?: MascotVariant;
   children?: React.ReactNode;
 }) {
+  const variant = mascotVariant ?? (success ? "celebrating" : "thinking");
   return (
     <section
       role="status"
-      className="card text-center col-span-full flex flex-col items-center gap-3 py-10"
+      className="card relative overflow-hidden text-center col-span-full flex flex-col items-center gap-3 py-12"
     >
-      <Mascot mood={success ? "star" : "study"} />
-      <h2>{title}</h2>
-      {detail && <p>{detail}</p>}
-      {children}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-44 rounded-full bg-clay/10 blur-3xl"
+      />
+      {!hideMascot && (
+        <div className="relative">
+          <DeutschHubMascot
+            mode="badge"
+            size="md"
+            variant={variant}
+            context="empty"
+            animation={success ? "celebrate" : "thinking"}
+          />
+        </div>
+      )}
+      <h2 className="relative">{title}</h2>
+      {detail && <p className="relative max-w-md">{detail}</p>}
+      <div className="relative flex flex-wrap justify-center gap-2">
+        {children}
+      </div>
     </section>
   );
 }
 export function Loading() {
   return (
     <div role="status" className="grid gap-4 p-6">
-      <Mascot className="mx-auto w-16" />
+      <div className="flex flex-col items-center gap-2">
+        <DeutschHubMascot
+          mode="badge"
+          size="sm"
+          variant="thinking"
+          context="loading"
+          animation="thinking"
+        />
+        <span lang="de" className="muted text-xs font-semibold">
+          Moment bitte…
+        </span>
+      </div>
       <span className="sr-only">Loading</span>
       {[1, 2, 3].map((i) => (
         <div key={i} className="bg-cream/75 rounded-xl h-24 animate-pulse" />
@@ -43,8 +76,9 @@ export function Tag({ text }: { text: string }) {
       className={cn(
         "tag",
         /Published|Completed|Graded|Submitted|Upcoming/.test(text) &&
-          "bg-wine text-cream",
-        text === "Late" && "bg-clay text-cream",
+          "border-wine bg-[linear-gradient(180deg,#6c1d0e,#581609)] text-cream",
+        text === "Late" &&
+          "border-clay bg-[linear-gradient(180deg,#a6502d,#8c4022)] text-cream",
       )}
     >
       {text}
@@ -59,10 +93,10 @@ export function Bar({ value }: { value: number }) {
       aria-valuenow={value}
       aria-valuemin={0}
       aria-valuemax={100}
-      className="rounded-full h-2 bg-sand/55 overflow-hidden"
+      className="rounded-full h-2.5 bg-sand/60 overflow-hidden shadow-[inset_0_1px_2px_rgba(60,21,12,0.1)]"
     >
       <div
-        className="bg-clay h-full rounded-full transition-all duration-200"
+        className="progress-fill h-full rounded-full transition-all duration-300"
         style={{ width: value + "%" }}
       />
     </div>

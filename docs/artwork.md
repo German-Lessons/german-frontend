@@ -1,6 +1,19 @@
 # DeutschHub artwork
 
-The built-in image generation tool created two local assets. The app uses the second as a four-quadrant sprite sheet. The animated SVG mascot variations live in `components/mascot.tsx`.
+The built-in image generation tool created two original local assets (`berlin.png` and `features.png`). All six supplied DeutschHub mascot illustrations are stored in `public/assets/mascot/` as optimized 1280×720 WebP files (converted cleanly from the original 1672×941 uploads with `sharp`). The animated SVG mascot variations live in `components/mascot.tsx`, and the central asset/behaviour configuration lives in `lib/mascot.ts`.
+
+## Supplied mascot assets (`public/assets/mascot/`)
+
+| Category | File | Description |
+| --- | --- | --- |
+| `mascot-welcome` | `public/assets/mascot/mascot-welcome/welcome-berlin.webp` | Full-background hero illustration: thumbs-up mascot holding *Deutsch A1* book beside the Brandenburg Gate and Fernsehturm with DeutschHub branding |
+| `mascot-waving` | `public/assets/mascot/mascot-waving/waving-cafe.webp` | Full-background Berlin café illustration: waving mascot holding *Deutsch A1* book with DeutschHub branding |
+| `mascot-studying` | `public/assets/mascot/mascot-studying/studying-desk.webp` | Full-background study desk illustration: mascot writing notes beside *Grammatik*, *Wortschatz* and *Übungen* books and pretzel |
+| `mascot-thinking` | `public/assets/mascot/mascot-thinking/thinking-vocab.webp` | Full-background thinking illustration: mascot with pencil and lightbulb beside a vocabulary thought bubble (*der Apfel*, *das Haus*, *der Hund*, *die Familie*) |
+| `mascot-celebrating` | `public/assets/mascot/mascot-celebrating/celebrating-lesson.webp` | Full-background celebration illustration: mascot cheering with confetti under a *Lektion abgeschlossen!* banner |
+| `mascot-motivational` | `public/assets/mascot/mascot-motivational/du-schaffst-das.webp` | Full-background encouragement illustration: mascot holding a *Du schaffst das!* sign with thumbs up |
+
+No raster cutouts with artificial transparency were generated from the full-background illustrations; compact floating badges use the crisp transparent animated vector character (`components/mascot.tsx`), while scene banners and popover vignettes display the exact supplied 16:9 WebP artwork.
 
 ## public/berlin.png
 

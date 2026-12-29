@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { PieChart, Pie, Cell } from "recharts";
 import {
   BookOpen,
@@ -21,7 +22,9 @@ import { useHub } from "./provider";
 import { Notices } from "./portal";
 import { Empty, Tag, Bar } from "./shared";
 import { Button } from "./ui/button";
-import { Mascot } from "./mascot";
+import { DeutschHubMascot } from "./deutschhub-mascot";
+import { WordOfDay } from "./word-of-day";
+import { nextSessionGreeting } from "@/lib/mascot";
 function Card({
   title,
   href,
@@ -54,11 +57,11 @@ function Stats({ rows }: { rows: Stat[] }) {
     <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-5">
       {rows.map(([title, value, Icon, href]) => (
         <Link
-          className="card !p-4 sm:!p-5 flex flex-col items-start sm:flex-row gap-3 sm:items-center transition hover:shadow-md hover:-translate-y-0.5"
+          className="card card-hover group !p-4 sm:!p-5 flex flex-col items-start sm:flex-row gap-3 sm:items-center"
           key={title}
           href={href}
         >
-          <div className="iconbox">
+          <div className="iconbox group-hover:scale-110 group-hover:bg-wine group-hover:text-cream">
             <Icon size={22} />
           </div>
           <div>
@@ -74,7 +77,11 @@ function Deadlines({ items, href }: { items: Item[]; href: string }) {
   return items.length ? (
     <div className="lines">
       {items.slice(0, 3).map((i) => (
-        <Link key={i.id} className="row text-sm hover:text-clay" href={href}>
+        <Link
+          key={i.id}
+          className="row-hover row text-sm hover:text-clay"
+          href={href}
+        >
           <div>
             <b>{i.title}</b>
             <p className="mt-1">
@@ -121,21 +128,23 @@ export function Student() {
     work = upcoming(
       visible(s, "assignments").filter((i) => !personal(s, i.id)),
     );
+  const [greeting, setGreeting] = useState("Hallo! Schön, dass du da bist!");
+  useEffect(() => {
+    setGreeting(nextSessionGreeting("student"));
+  }, []);
   return (
     <div className="stack !gap-5">
       <div className="grid xl:grid-cols-[1.65fr_1fr] gap-5">
-        <section className="rounded-2xl bg-wine text-cream p-6 sm:p-8 flex items-center justify-between gap-3 relative overflow-hidden">
-          <div>
-            <span className="text-sm font-semibold text-sand">
+        <section className="rounded-2xl bg-[radial-gradient(circle_at_88%_18%,#9c4928_0%,#581609_56%,#3c150c_100%)] text-cream p-6 sm:p-8 flex items-center justify-between gap-3 relative overflow-hidden shadow-[0_14px_34px_-16px_rgba(60,21,12,0.45)]">
+          <div className="relative z-10">
+            <span className="inline-flex items-center rounded-full bg-cream/15 border border-cream/20 px-3 py-1 text-xs font-semibold text-sand backdrop-blur-sm">
               {s.profiles.student.detail} · Student dashboard
             </span>
             <h1 className="mt-3">
               Hallo, {s.profiles.student.name.split(" ")[0]}!
             </h1>
-            <p className="text-cream/80 mt-2 mb-5">
-              {lesson
-                ? "Ready for your next German lesson?"
-                : "You’ve completed all available lessons."}
+            <p className="text-cream/85 mt-2 mb-5">
+              {lesson ? greeting : "Ausgezeichnet! Du hast alle Lektionen geschafft."}
             </p>
             <Button asChild variant="light" className="px-3">
               <Link
@@ -150,7 +159,16 @@ export function Student() {
               </Link>
             </Button>
           </div>
-          <Mascot className="w-16 sm:w-32 shrink-0 max-[360px]:hidden" />
+          <DeutschHubMascot
+            mode="badge"
+            variant="waving"
+            context="dashboard"
+            animation="welcome"
+            size="hero"
+            interactive
+            showTooltip
+            className="shrink-0 max-[360px]:hidden"
+          />
         </section>
         <section className="card flex gap-4 items-center justify-center !p-4 max-[370px]:flex-col">
           <div className="relative">
@@ -235,15 +253,29 @@ export function Student() {
         </Card>
         <Activity role="student" />
         <Card title="More practice">
-          <Link
-            href="/student/tests"
-            className="tile flex gap-4 items-center font-semibold"
-          >
-            <ClipboardList />
-            Take a test <ArrowRight className="ml-auto" />
-          </Link>
+          <div className="stack">
+            <Link
+              href="/student/tests"
+              className="tile flex gap-4 items-center font-semibold hover:bg-sand/50 transition"
+            >
+              <ClipboardList />
+              Take a test <ArrowRight className="ml-auto" />
+            </Link>
+            <DeutschHubMascot
+              mode="compact"
+              variant="motivational"
+              context="dashboard"
+              animation="idle"
+              size="sm"
+              priority
+              interactive
+              message="Du schaffst das!"
+              subtext="Weiter üben, Schritt für Schritt."
+            />
+          </div>
         </Card>
       </div>
+      <WordOfDay />
     </div>
   );
 }
@@ -258,14 +290,26 @@ export function Teacher() {
   return (
     <div className="stack !gap-5">
       <section className="row">
-        <div>
-          <span className="eyebrow">Teacher dashboard</span>
-          <h1 className="mt-2">
-            Guten Tag, {s.profiles.teacher.name.split(" ")[0]}!
-          </h1>
-          <p className="mt-2">
-            You have {waiting.length} submissions to review.
-          </p>
+        <div className="flex items-center gap-4">
+          <DeutschHubMascot
+            mode="badge"
+            variant="waving"
+            context="teacher"
+            animation="welcome"
+            size="sm"
+            interactive
+            showTooltip
+            className="hidden sm:inline-flex"
+          />
+          <div>
+            <span className="eyebrow">Teacher dashboard</span>
+            <h1 className="mt-2">
+              Guten Tag, {s.profiles.teacher.name.split(" ")[0]}!
+            </h1>
+            <p className="mt-2">
+              You have {waiting.length} submissions to review.
+            </p>
+          </div>
         </div>
         <Button asChild>
           <Link href="/teacher/submissions">
@@ -298,7 +342,7 @@ export function Teacher() {
           ],
         ]}
       />
-      <section className="rounded-2xl bg-ink text-cream p-6">
+      <section className="rounded-2xl bg-[radial-gradient(circle_at_92%_10%,#5c2416_0%,#3c150c_72%)] text-cream p-6 shadow-[0_12px_28px_-14px_rgba(60,21,12,0.4)]">
         <h2 className="mb-4">Quick actions</h2>
         <div className="flex flex-wrap gap-3">
           {(
@@ -332,7 +376,7 @@ export function Teacher() {
                 <Link
                   key={x.id}
                   href="/teacher/submissions"
-                  className="row text-sm"
+                  className="row-hover row text-sm hover:text-clay"
                 >
                   <div>
                     <b>{x.name}</b>
