@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+  body {
+    @apply bg-sand text-ink antialiased;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition: all 0.2s;
+  }
+  :focus-visible {
+    outline: 3px solid #bc693f;
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-bold tracking-tight leading-tight text-balance;
+  }
+  h1 {
+    @apply text-3xl sm:text-4xl;
+  }
+  h2 {
+    @apply text-xl;
+  }
+  h3 {
+    @apply text-lg;
+  }
+  p {
+    @apply leading-relaxed text-ink/75;
+  }
+  label {
+    @apply text-sm font-medium;
+  }
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea {
+    @apply min-w-0 w-full px-3 py-2.5 border border-sand rounded-xl text-ink bg-[#fffcf7] text-sm font-normal min-h-11;
+  }
+  input,
+  textarea,
+  select {
+    accent-color: #581609;
+    max-width: 100%;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #81665c;
+  }
+  textarea {
+    resize: vertical;
+  }
+  input[type="file"] {
+    white-space: normal;
+    overflow: hidden;
+  }
+}
+@layer components {
+  .card {
+    @apply rounded-2xl border border-sand/80 bg-cream p-5 sm:p-6 min-w-0;
+    box-shadow: 0 3px 12px #3c150c06;
+  }
+  .stack {
+    @apply flex flex-col gap-4 min-w-0;
+  }
+  .row {
+    @apply flex items-center justify-between flex-wrap gap-3;
+  }
+  .actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .grid2 {
+    @apply grid gap-5 md:grid-cols-2;
+  }
+  .grid3 {
+    @apply grid gap-5 md:grid-cols-2 xl:grid-cols-3;
+  }
+  .field {
+    @apply flex flex-col gap-1.5 min-w-0;
+  }
+  .field small,
+  .error {
+    @apply text-wine font-semibold text-sm;
+  }
+  .muted {
+    @apply text-sm text-ink/70;
+  }
+  .tag {
+    @apply inline-flex items-center gap-1.5 text-[12px] leading-5 px-2.5 py-0.5 font-semibold rounded-lg bg-sand/40 text-wine;
+  }
+  .eyebrow {
+    @apply text-xs tracking-[.13em] uppercase font-bold text-clay;
+  }
+  .link {
+    @apply underline underline-offset-4 font-semibold text-wine hover:text-clay;
+  }
+  .tile {
+    @apply rounded-xl bg-paper p-4 min-w-0;
+  }
+  .iconbox {
+    @apply flex items-center justify-center size-11 rounded-xl bg-clay/10 text-clay shrink-0;
+  }
+  .lines > * + * {
+    @apply border-t border-sand/60;
+  }
+  .lines > * {
+    @apply py-4 first:pt-0 last:pb-0;
+  }
+}
+body {
+  overflow-wrap: anywhere;
+}
+.bob {
+  animation: bob 4s ease-in-out infinite;
+}
+.flicker,
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.flicker {
+  animation: flicker 0.85s steps(3) infinite alternate;
+  transform-origin: bottom;
+}
+.blink {
+  animation: blink 5s infinite;
+}
+.fade {
+  animation: fade 0.2s ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes blink {
+  0%,
+  46%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.05);
+  }
+}
+@keyframes flicker {
+  to {
+    transform: skew(-5deg) scaleY(0.88);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
