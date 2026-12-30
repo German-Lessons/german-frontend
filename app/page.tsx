@@ -9,6 +9,8 @@ import { Modal } from "@/components/ui/dialog";
 import { Demo } from "@/components/demo";
 import { DeutschHubMascot } from "@/components/deutschhub-mascot";
 import { PhraseBar } from "@/components/word-of-day";
+import { ParticleIntro } from "@/components/particle-intro";
+import { HeroMascotFx } from "@/components/hero-mascot-fx";
 import "./home.css";
 const HERO_GREETINGS = ["Hallo!", "Guten Tag!", "Los geht's!", "Willkommen!"];
 const nav = [
@@ -48,6 +50,7 @@ export default function Home() {
     [greetIdx, setGreetIdx] = useState(0);
   return (
     <div className="home bg-cream">
+      <ParticleIntro />
       <header className="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-clay/15 shadow-[0_1px_12px_-6px_rgba(60,21,12,0.14)]">
         <div className="wrap flex items-center justify-between h-[74px] lg:h-[82px]">
           <Brand />
@@ -103,6 +106,7 @@ export default function Home() {
             role="img"
             aria-label="Fino the flame robot waves beside the Brandenburg Gate in Berlin"
           >
+            <HeroMascotFx />
             <button
               type="button"
               lang="de"

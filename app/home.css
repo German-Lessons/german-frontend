@@ -99,8 +99,8 @@
     font-size: 5.8vw;
   }
   .scene {
-    background-size: cover;
-    background-position: 48% center;
+    background-size: 100% 100%;
+    background-position: center;
     width: 57%;
   }
   .heroCopy a,
@@ -155,6 +155,112 @@
   .home header .wrap > a:first-child {
     font-size: 22px;
   }
+}
+
+/* Living pixel-art hero mascot animations (Fino's head flame, embers, blink & leaves) */
+.dh-flame-frame {
+  opacity: 0;
+}
+.dh-flame-f0 {
+  animation: dh-frame-0 0.56s steps(1, end) infinite;
+}
+.dh-flame-f1 {
+  animation: dh-frame-1 0.56s steps(1, end) infinite;
+}
+.dh-flame-f2 {
+  animation: dh-frame-2 0.56s steps(1, end) infinite;
+}
+.dh-flame-f3 {
+  animation: dh-frame-3 0.56s steps(1, end) infinite;
+}
+@keyframes dh-frame-0 {
+  0%, 24.9% { opacity: 1; }
+  25%, 100% { opacity: 0; }
+}
+@keyframes dh-frame-1 {
+  0%, 24.9% { opacity: 0; }
+  25%, 49.9% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes dh-frame-2 {
+  0%, 49.9% { opacity: 0; }
+  50%, 74.9% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+@keyframes dh-frame-3 {
+  0%, 74.9% { opacity: 0; }
+  75%, 100% { opacity: 1; }
+}
+.dh-flame-sway {
+  animation: dh-flame-sway 1.4s ease-in-out infinite;
+}
+@keyframes dh-flame-sway {
+  0%, 100% { transform: scaleY(1) skewX(-1.5deg); }
+  50% { transform: scaleY(1.06) skewX(2deg); }
+}
+.dh-aura-pulse {
+  animation: dh-aura-pulse 1.8s ease-in-out infinite;
+}
+.dh-lamp-pulse {
+  animation: dh-aura-pulse 2.8s ease-in-out infinite;
+}
+@keyframes dh-aura-pulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+.dh-ember-rise {
+  animation: dh-ember-rise 2s ease-out infinite;
+}
+@keyframes dh-ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 14px) scale(0.8);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dh-dx, 0px), -125px) scale(0.25);
+  }
+}
+.dh-blink-group {
+  opacity: 0;
+  animation: dh-blink 4.4s infinite;
+}
+@keyframes dh-blink {
+  0%, 91%, 96%, 100% { opacity: 0; }
+  92.5%, 94.5% { opacity: 1; }
+}
+.dh-star-twinkle {
+  animation: dh-star-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes dh-star-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.6); }
+  50% { opacity: 0.95; transform: scale(1.08); }
+}
+.dh-leaf-drift {
+  opacity: 0;
+  animation: dh-leaf-drift 10s linear infinite;
+}
+@keyframes dh-leaf-drift {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  12% { opacity: 0.85; }
+  85% { opacity: 0.75; }
+  100% { opacity: 0; transform: translate(-180px, 680px) rotate(190deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh-flame-f0 { animation: none; opacity: 1; }
+  .dh-flame-f1,
+  .dh-flame-f2,
+  .dh-flame-f3,
+  .dh-ember-rise,
+  .dh-blink-group,
+  .dh-leaf-drift { animation: none; opacity: 0; }
+  .dh-flame-sway,
+  .dh-aura-pulse,
+  .dh-lamp-pulse,
+  .dh-star-twinkle { animation: none; }
 }
 @media (max-width: 385px) {
   .heroCopy a,
