@@ -52,12 +52,12 @@ export function ParticleIntro({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const t1 = window.setTimeout(() => setStage(1), 1100);
-    const t2 = window.setTimeout(() => setStage(2), 3850);
+    const t1 = window.setTimeout(() => setStage(1), 1350);
+    const t2 = window.setTimeout(() => setStage(2), 5400);
     const t3 = window.setTimeout(() => {
       setOpen(false);
       onDone?.();
-    }, 4700);
+    }, 6350);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
@@ -102,28 +102,29 @@ export function ParticleIntro({
           <motion.div
             aria-hidden
             animate={{
-              rotate: [-4, 4],
               opacity: stage === 2 ? 0 : [0.22, 0.34, 0.24],
             }}
-            transition={{ duration: 4.5, ease: "easeInOut" }}
-            className="pointer-events-none absolute -top-[18%] left-1/2 -translate-x-1/2 w-[150vw] h-[110vh] blur-2xl"
+            transition={{ duration: 5.4, ease: "easeInOut" }}
+            className="pointer-events-none absolute -top-[18%] left-1/2 -translate-x-1/2 w-[130vw] h-[100vh]"
             style={{
               background:
-                "conic-gradient(from 165deg at 50% 58%, transparent 0deg, rgba(255,198,108,0.18) 12deg, transparent 26deg, rgba(255,152,68,0.14) 38deg, transparent 52deg, rgba(255,216,136,0.16) 66deg, transparent 84deg)",
+                "conic-gradient(from 165deg at 50% 58%, transparent 0deg, rgba(255,198,108,0.14) 14deg, transparent 28deg, rgba(255,152,68,0.11) 40deg, transparent 54deg, rgba(255,216,136,0.12) 68deg, transparent 84deg)",
+              willChange: "opacity",
             }}
           />
 
           <motion.div
             aria-hidden
             animate={{
-              scale: stage === 1 ? 1.12 : 1,
+              scale: stage === 1 ? 1.08 : 1,
               opacity: stage === 2 ? 0 : 0.6,
             }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            className="pointer-events-none absolute bottom-[12%] left-1/2 -translate-x-1/2 w-[min(92vw,960px)] h-[240px] rounded-full blur-3xl"
+            transition={{ duration: 1.4, ease: "easeOut" }}
+            className="pointer-events-none absolute bottom-[8%] left-1/2 -translate-x-1/2 w-[min(92vw,960px)] h-[280px] rounded-full"
             style={{
               background:
-                "radial-gradient(ellipse at center, rgba(255,190,94,0.42) 0%, rgba(212,84,38,0.18) 52%, transparent 78%)",
+                "radial-gradient(ellipse at center, rgba(255,190,94,0.38) 0%, rgba(212,84,38,0.15) 45%, transparent 72%)",
+              willChange: "transform, opacity",
             }}
           />
 
@@ -146,22 +147,6 @@ export function ParticleIntro({
               <rect x="811" y="108" width="14" height="78" rx="1" />
             </g>
           </motion.svg>
-
-          <svg
-            aria-hidden
-            className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.045] mix-blend-screen"
-          >
-            <filter id="dh-film-grain">
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.82"
-                numOctaves="2"
-                stitchTiles="stitch"
-              />
-              <feColorMatrix type="saturate" values="0" />
-            </filter>
-            <rect width="100%" height="100%" filter="url(#dh-film-grain)" />
-          </svg>
 
           <motion.div
             initial={{ opacity: 0, y: -8 }}
@@ -248,7 +233,7 @@ export function ParticleIntro({
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 3.9, ease: "linear" }}
+                transition={{ duration: 5.5, ease: "linear" }}
                 style={{ transformOrigin: "left" }}
                 className="h-full w-full bg-[linear-gradient(90deg,#c93e23,#ff9f48,#fff3d2)] shadow-[0_0_10px_rgba(255,204,108,0.7)]"
               />

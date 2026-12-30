@@ -188,7 +188,7 @@ export function ParticleIntroCanvas({
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const orbCount = width < 520 ? 32 : 64;
+      const orbCount = width < 520 ? 22 : 42;
       orbs = Array.from({ length: orbCount }, () => {
         const depth = 0.25 + Math.random() * 1.15;
         return {
@@ -275,7 +275,7 @@ export function ParticleIntroCanvas({
         }
       }
 
-      const maxParticles = width < 520 ? 1200 : 2800;
+      const maxParticles = width < 520 ? 900 : 1850;
       let picked = targets;
       if (targets.length > maxParticles) {
         const edges = targets.filter((t) => t.isContour);
@@ -497,9 +497,8 @@ export function ParticleIntroCanvas({
           sheen > 0.28 || speed > 6.5
             ? "#FFFDF7"
             : GOLD_PALETTE[p.colorIdx].core;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size + sheen * 0.45, 0, Math.PI * 2);
-        ctx.fill();
+        const dot = (p.size + sheen * 0.45) * 2;
+        ctx.fillRect(p.x - dot * 0.5, p.y - dot * 0.5, dot, dot);
 
         if (p.isStar && !isDispersed) {
           const glint = Math.max(
